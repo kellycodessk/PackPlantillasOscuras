@@ -1,0 +1,184 @@
+<!-- PACK: 5 plantillas oscuras listas para vender en Fiverr
+Instrucciones: copia cada sección a un archivo separado (por ejemplo: portfolio.html, tienda.html, landing.html, coming-soon.html, restaurante.html). Todos son páginas estáticas HTML/CSS/JS listas para personalizar. -->
+
+<!-- FILE: portfolio.html -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Portafolio — Nombre</title>
+<style>
+:root{--bg:#0b0f14;--card:#0f1418;--muted:#9aa4ae;--accent:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:linear-gradient(180deg,#06070a 0%,var(--bg) 100%);color:#e6eef6}
+.container{max-width:900px;margin:40px auto;padding:28px}
+.header{display:flex;align-items:center;gap:16px}
+.avatar{width:88px;height:88px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#2ec4b6)}
+.card{background:var(--card);padding:18px;border-radius:12px;margin-top:18px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+h1{margin:0;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.project{padding:12px;border-radius:10px;background:#091018}
+.btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#08101a;text-decoration:none;font-weight:600}
+.footer{color:var(--muted);font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="avatar"></div>
+    <div>
+      <h1>Tu Nombre — Portafolio</h1>
+      <p style="margin:6px 0;color:var(--muted)">Desarrollador • Diseñador • Creador</p>
+      <a class="btn" href="#projects">Ver proyectos</a>
+    </div>
+  </div>
+
+  <div class="card" id="projects">
+    <h2 style="margin:0 0 8px 0">Proyectos recientes</h2>
+    <div class="grid">
+      <div class="project"><h3>Proyecto A</h3><p class="footer">Descripción corta.</p></div>
+      <div class="project"><h3>Proyecto B</h3><p class="footer">Descripción corta.</p></div>
+      <div class="project"><h3>Proyecto C</h3><p class="footer">Descripción corta.</p></div>
+      <div class="project"><h3>Proyecto D</h3><p class="footer">Descripción corta.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Contacto</h2>
+    <p class="footer">Email • LinkedIn • GitHub</p>
+  </div>
+</div>
+</body>
+</html>
+
+<!-- FILE: tienda.html -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mini Tienda</title>
+<style>
+:root{--bg:#050609;--card:#0e1316;--muted:#9aa4ae;--accent:#ff6b88}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial;background:var(--bg);color:#eaf3ff}
+.wrap{max-width:980px;margin:32px auto;padding:20px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.product{background:var(--card);padding:12px;border-radius:12px}
+.product img{width:100%;border-radius:8px}
+.price{font-weight:700;margin-top:8px}
+.btn{display:inline-block;padding:8px 10px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+.cart{position:fixed;right:18px;bottom:18px;background:#0b1115;padding:10px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header"><h1>Mini Tienda</h1><div class="footer" style="color:var(--muted)">Entrega rápida</div></div>
+  <div class="grid">
+    <div class="product"><img src="https://via.placeholder.com/400x240?text=Producto+1" alt="p"><h3>Producto 1</h3><div class="price">$4.99</div><a class="btn" href="#" onclick="add(event, 'Producto 1',4.99)">Agregar</a></div>
+    <div class="product"><img src="https://via.placeholder.com/400x240?text=Producto+2"><h3>Producto 2</h3><div class="price">$7.99</div><a class="btn" href="#" onclick="add(event, 'Producto 2',7.99)">Agregar</a></div>
+    <div class="product"><img src="https://via.placeholder.com/400x240?text=Producto+3"><h3>Producto 3</h3><div class="price">$2.50</div><a class="btn" href="#" onclick="add(event, 'Producto 3',2.5)">Agregar</a></div>
+  </div>
+</div>
+
+<div class="cart" id="cart">Carrito: 0 items</div>
+
+<script>
+let cartCount=0;
+function add(e,name,price){e.preventDefault();cartCount++;document.getElementById('cart').textContent=`Carrito: ${cartCount} items`;alert(name+" agregado al carrito");}
+</script>
+</body>
+</html>
+
+<!-- FILE: landing.html -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Landing Producto</title>
+<style>
+:root{--bg:#07090c;--card:#0d1114;--muted:#98a3ad;--accent:#6be7b5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 10%,#081018, #07090c);color:#eafaf3;font-family:Inter,system-ui}
+.wrap{max-width:1000px;margin:40px auto;padding:28px}
+.hero{display:flex;gap:24px;align-items:center}
+.hero .info{max-width:560px}
+.cta{margin-top:12px}
+.btn{background:var(--accent);color:#04221a;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.card{background:var(--card);padding:18px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="info">
+      <h1>Producto increíble</h1>
+      <p style="color:var(--muted)">Breve explicación y beneficios. Convierte visitantes en clientes.</p>
+      <div class="cta"><a class="btn" href="#buy">Comprar ahora</a></div>
+    </div>
+    <div class="card" style="width:360px;text-align:center"><img src="https://via.placeholder.com/320x200?text=Producto" style="max-width:100%;border-radius:8px"><p class="footer" style="color:var(--muted)">Imagen demostrativa</p></div>
+  </div>
+</div>
+</body>
+</html>
+
+<!-- FILE: coming-soon.html -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Próximamente</title>
+<style>
+:root{--bg:#020305;--muted:#98a3ad;--accent:#8b5cf6}
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#000 0%,#061020 100%);color:#e9f2ff;font-family:Inter}
+.box{text-align:center;padding:28px;border-radius:14px;background:rgba(255,255,255,0.02);backdrop-filter:blur(6px)}
+.input{margin-top:12px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);width:220px;color:#fff;background:transparent}
+.btn{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Estamos llegando</h1>
+    <p style="color:var(--muted)">Deja tu correo para saber cuándo lanzamos.</p>
+    <input class="input" placeholder="tu@email.com" id="email">
+    <div><a class="btn" href="#" onclick="notify()">Avisarme</a></div>
+    <p id="msg" style="color:var(--muted);font-size:13px;margin-top:8px"></p>
+  </div>
+<script>
+function notify(){const e=document.getElementById('email').value;document.getElementById('msg').textContent = e? 'Gracias — te avisaremos!': 'Ingresa un correo.'}
+</script>
+</body>
+</html>
+
+<!-- FILE: restaurante.html -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Restaurante</title>
+<style>
+:root{--bg:#02050a;--card:#071018;--muted:#9aa4ae;--accent:#ffb86b}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter}
+.wrap{max-width:900px;margin:30px auto;padding:18px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.menu{display:flex;gap:12px;margin-top:16px}
+.item{background:var(--card);padding:12px;border-radius:12px}
+.reserve{background:var(--accent);color:#111;padding:8px 12px;border-radius:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header"><h1>La Casa</h1><a class="reserve" href="#">Reservar</a></div>
+  <p style="color:var(--muted)">Cocina local • Entrega • Ambiente acogedor</p>
+  <div class="menu">
+    <div class="item"><h3>Entrada</h3><p class="muted">$4.50</p></div>
+    <div class="item"><h3>Plato fuerte</h3><p>$9.90</p></div>
+    <div class="item"><h3>Postre</h3><p>$3.50</p></div>
+  </div>
+</div>
+</body>
+</html>
